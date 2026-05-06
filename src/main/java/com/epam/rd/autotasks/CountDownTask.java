@@ -24,4 +24,3 @@ public class CountDownTask implements Task{
             return value;
         }
     }
-}
