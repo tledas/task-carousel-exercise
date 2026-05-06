@@ -2,22 +2,26 @@ package com.epam.rd.autotasks;
 
 public class CountDownTask implements Task{
 
+    private int value;
+
     public CountDownTask(int value) {
-        throw new UnsupportedOperationException();
-    }
+        this.value = Math.max(0, value);
+        }
 
-    public int getValue() {
-        throw new UnsupportedOperationException();
-    }
+        @Override
+        public void execute() {
+            if (value > 0) {
+                value--;
+            }
+        }
 
+        @Override
+        public boolean isFinished() {
+            return value == 0;
+        }
 
-    @Override
-    public void execute() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public boolean isFinished() {
-        throw new UnsupportedOperationException();
+        public int getValue() {
+            return value;
+        }
     }
 }

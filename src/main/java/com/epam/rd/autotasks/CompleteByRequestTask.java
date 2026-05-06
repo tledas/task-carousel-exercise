@@ -2,17 +2,28 @@ package com.epam.rd.autotasks;
 
 public class CompleteByRequestTask implements Task {
 
-    @Override
-    public void execute() {
-        throw new UnsupportedOperationException();
-    }
 
-    @Override
-    public boolean isFinished() {
-        throw new UnsupportedOperationException();
-    }
+        private boolean completedRequested = false;
+        private boolean finished = false;
 
-    public void complete() {
-        throw new UnsupportedOperationException();
+        @Override
+        public void execute() {
+            if (finished) {
+                return;
+            }
+
+            if (completedRequested) {
+                finished = true;
+            }
+        }
+
+        public void complete() {
+            completedRequested = true;
+        }
+
+        @Override
+        public boolean isFinished() {
+            return finished;
+        }
     }
 }
