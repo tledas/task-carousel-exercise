@@ -1,6 +1,6 @@
 package com.epam.rd.autotasks;
 
-public class TaskCarousel {
+
 
  import java.util.ArrayList;
 import java.util.List;
@@ -61,4 +61,4 @@ import java.util.List;
         }
     }
 
-}
+
